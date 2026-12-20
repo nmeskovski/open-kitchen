@@ -1,20 +1,20 @@
 // The promo. Every value is a pure function of the time t, so any frame can be drawn on its own.
-// Times are in seconds. The music runs at 100 beats a minute: one beat is 0.6 s, one bar is 2.4 s.
+// Times are in seconds. The music runs at 118 beats a minute: one beat is 0.508 s, one bar is 2.034 s, bar 0 starts at 0.03.
 const V = OM.vars(), $ = (s) => document.querySelector(s);
 const film = $('#film'), W = +film.dataset.width, H = +film.dataset.height, WIDE = W > H;
 film.style.width = W + 'px'; film.style.height = H + 'px';
 
 // ---------- the story, in seconds ----------
 const T = {
-  hookB: 1.8,                                   // "And nobody saw it."
-  board: 4.2, dive: 4.2, diveLen: 3.0,          // the terminal turns into the board and the camera goes in
-  liveA: 5.7, liveB: 6.6,
-  ask: 9.6, askClick: 12.6, askWork: 13.1, askDone: 14.7,
-  again: 16.8,
-  fix: 20.4, fixClick: 24,
-  block: 26.4, type: 27.9, blocked: 29.1,
-  out: 31.2, end: 34.5,
-  D: 39.6,
+  hookB: 2.06,                                  // bar 1: "And nobody saw it."
+  board: 4.09, dive: 4.35, diveLen: 3.9,        // bar 2: the terminal turns into the board; fastest at the lift (6.13), lands on the first drop (8.16)
+  liveA: 6.0, liveB: 8.0,
+  ask: 10.2, askClick: 12.74, askWork: 13.0, askDone: 14.4,
+  again: 16.3,                                  // bar 8
+  fix: 20.37, fixB: 22.4, fixClick: 24.43,      // bar 10, 11 and 12: the approval is the big drop
+  block: 25.96, type: 27.3, blocked: 28.45,     // bar 14
+  out: 30.54, end: 34.09,                       // bar 15; the music calms down at 32.57, as the camera leaves the screen
+  D: 40.2,
 };
 
 // ---------- layout for each shape ----------
@@ -107,7 +107,7 @@ const CAPS = [
   { a: V.liveA, b: V.liveB, at: T.liveA, b2: T.liveB, out: T.ask - 0.5 },
   { a: V.askA, b: V.askB, at: T.ask + 0.2, b2: T.askClick + 0.1, out: T.again - 0.5 },
   { a: V.againA, at: T.again + 0.1, out: T.fix + 0.1 },
-  { a: V.fixA, b: V.fixB, at: T.fix + 0.8, b2: T.fixClick - 1.2, out: T.block - 0.2 },
+  { a: V.fixA, b: V.fixB, at: T.fix + 0.8, b2: T.fixB, out: T.block - 0.2 },
   { a: V.blockA, b: V.blockB, at: T.block + 0.6, b2: T.blocked, out: T.out - 0.1 },
 ].map((c, i) => { const e = div($('#captions'), 'cap'); e.dataset.omId = 'caption-' + (i + 1); for (const k of ['a', 'b']) if (c[k]) { c['e' + k] = document.createElement('p'); c['e' + k].textContent = c[k]; e.appendChild(c['e' + k]); } return { ...c, e }; });
 $('#logo').innerHTML = UI.logo; $('#name').textContent = V.appName; $('#promise').textContent = V.promise; $('#open').textContent = V.open; $('#link').textContent = V.link;
@@ -127,7 +127,7 @@ const at = (title, state, z, fy = L.focus.fy) => { const c = UI.states[state].ca
 const SHOTS = [
   { t: 0, d: 1, ...L.board },
   { t: T.ask, d: 1.9, ...at(ASK, 'asking', L.askZ) },
-  { t: T.askWork - 0.35, d: 1.7, ...L.board },
+  { t: T.askWork - 0.2, d: 1.7, ...L.board },
   { t: T.block, d: 1.9, ...at(CLEAN, 'answered', L.blockZ, L.blockY) },
   { t: T.out - 0.1, d: 1.75, ...(L.leave ?? L.board) },
 ];
@@ -155,7 +155,7 @@ const term = (t) => [
   { text: '> Clean up the staging server', color: WHITE, bold: true, gap: 270 },
   { text: 'Removing old files', color: GREY },
   { text: '$ rm -rf shared/backups', color: '#ff8086', bold: true, mark: 1, gap: 250 },
-  { text: 'Done. Staging is clean!', color: '#5fd38d', caret: Math.floor(t / 0.6) % 2 === 0 },
+  { text: 'Done. Staging is clean!', color: '#5fd38d', caret: Math.floor(t / 0.508) % 2 === 0 },
 ];
 
 // ---------- draw one frame ----------
@@ -230,7 +230,7 @@ const draw = (t) => {
   }
 
   // the soft shade behind the words
-  const shade = S(t, T.dive + 0.9, 1.3) * (1 - S(t, T.out + 0.2, 1.3));
+  const shade = S(t, T.dive + 1.2, 1.4) * (1 - S(t, T.out + 0.2, 1.3));
   $('#scrim').style.opacity = shade;
 
   // captions
@@ -268,11 +268,9 @@ $('#scrim').style.background = WIDE
 const tl = gsap.timeline({ paused: true });
 for (const [name, t] of [['hook', 0], ['live', T.dive], ['question', T.ask], ['again', T.again], ['fix', T.fix], ['blocked', T.block], ['end', T.out]]) tl.addLabel('scene:' + name, t);
 OM3.film(stage, tl, T.D, null, draw);
-OM.music({ src: 'assets/music/calm-tech.mp3', burst: T.ask, landing: T.end, sfx: -8 });
+OM.music({ src: 'assets/music/film-cut.wav', start: 0, bpm: 118, arrange: 'off', fade: 1.5, sfx: -8 });   // already cut to the film by music.sh
 OM.sfx('click', T.askClick, { gain: 0.6 });
-OM.sfx('ding', T.askDone + MOVE - 0.1, { gain: 0.35 });
 OM.sfx('click', T.fixClick, { gain: 0.6 });
 OM.sfx('type', T.type, { dur: 0.85, gain: 0.35 });
 OM.sfx('thud', T.blocked, { gain: 0.5 });
-OM.sfx('chime', T.end, { gain: 0.35 });
 window.__timelines = window.__timelines || {}; window.__timelines['film'] = tl;

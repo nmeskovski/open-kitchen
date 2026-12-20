@@ -26,7 +26,7 @@ One continuous camera move, with no cuts. Every scene is the real interface in d
 - **Soft edges.** Slow ease-in and ease-out, rounded corners, soft shadows. No motion blur: it made the interface look soft. No flashes, no shakes, no whip pans.
 - **Live elements.** Cards that move are rebuilt in code from the real interface, so they stay sharp at any zoom.
 - **One thing at a time.** One sentence on screen, at least 2 seconds each, large enough to read on a phone.
-- **Sound.** Calm music with a few quiet interface sounds. No voiceover.
+- **Sound.** Music that starts quiet and builds, with a few interface sounds. Scenes start on its bars. No voiceover.
 
 ## Formats
 
@@ -43,7 +43,7 @@ The 4:5 version gets its own framing for every scene, not a crop. Finished video
 | --- | --- | --- |
 | Build and edit the film | [huashu-motion](https://github.com/alchaincyf/huashu-motion) 0.6.1, MIT | The film is one HTML file. Click a frame, type a change, and the agent edits that spot. |
 | 3D laptop | Three.js, included | The laptop is drawn in code, with no purchased model and no logo. |
-| Music | `calm-tech` from the tool's library | AI-generated, all rights waived. Never register it with Content ID or a similar service. |
+| Music | "Showreel Music Promo Advertising Opener" by Monume | A quiet start, a lift at 6 seconds and a big drop at 24 seconds, which match the story. |
 
 Rejected: screen recorders (every change means recording again), AI video generators (they invent interfaces), and Remotion (its licence changes with company size).
 

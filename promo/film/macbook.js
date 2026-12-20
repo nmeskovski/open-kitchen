@@ -97,7 +97,8 @@ window.makeMac = function (stage, V) {
     let x = 52 + g.measureText(name).width + 40; g.font = '500 27px "Inter"';
     for (const m of ['File', 'Edit', 'View', 'Window', 'Help']) { g.fillText(m, x, BAR / 2 + 1); x += g.measureText(m).width + 40; }
     g.textAlign = 'right'; g.fillText('Mon 21 Dec  9:41', 3024 - 52, BAR / 2 + 1); g.textAlign = 'left';
-    g.fillStyle = '#000'; g.beginPath(); g.roundRect(1512 - 185, -30, 370, BAR + 22, 20); g.fill();   // the camera notch
+    // The camera notch is a hole in the picture: the bezel's own glass shows through, so the two always match.
+    g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.roundRect(1512 - 185, -30, 370, BAR + 22, 20); g.fill();
     g.restore();
   };
   const image = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
