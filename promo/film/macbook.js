@@ -1,4 +1,4 @@
-// The MacBook, modelled in code: milled body, keyboard with legends, trackpad, notch. Units: 1 = 10 cm.
+// The MacBook, modelled in code: milled body, keyboard with legends, trackpad. Units: 1 = 10 cm.
 // makeMac(stage, { metal, appName, board, boardEnd }) returns the parts the film moves.
 window.makeMac = function (stage, V) {
   const rad = THREE.MathUtils.degToRad, aniso = stage.renderer.capabilities.getMaxAnisotropy();
@@ -84,9 +84,17 @@ window.makeMac = function (stage, V) {
   const HZ = -L / 2 + 0.05, HY = TOP + 0.012;
   add(mac, new THREE.CylinderGeometry(0.034, 0.034, 2.62, 48).rotateZ(Math.PI / 2), black, 0, TOP - 0.006, HZ - 0.004);
   const lid = new THREE.Group(); lid.position.set(0, HY, HZ); mac.add(lid);
-  const LH = 2.16, SW = 3.024, SH = SW / (3024 / 1964), SY = 0.085 + SH / 2;
+  const LH = 2.112, SW = 3.024, SH = SW / (3024 / 1964), SY = 0.085 + SH / 2;
   add(lid, slab(W, LH, LT, 0.105, 0.012), metal, 0, LH / 2, -LT / 2);
-  add(lid, face(W - 0.028, LH - 0.028, 0.094), new THREE.MeshPhysicalMaterial({ color: '#020203', roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }), 0, LH / 2, 0.0012, false);
+  add(lid, face(W - 0.028, LH - 0.028, 0.094), new THREE.MeshPhysicalMaterial({ color: '#020203', roughness: 0.3, specularIntensity: 0.25, clearcoat: 0.12, clearcoatRoughness: 0.1 }), 0, LH / 2, 0.0012, false);
+
+  // Fine light edges: one round the lid, one round the screen, so the black bezel between them reads clearly.
+  const outline = (w, h, r, t, color, y, z) => {
+    const shape = rr(w + 2 * t, h + 2 * t, r + t); shape.holes.push(rr(w, h, r, THREE.Path));
+    const m = add(lid, new THREE.ShapeGeometry(shape, 24), new THREE.MeshBasicMaterial({ color, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 }), 0, y, z, false); m.receiveShadow = false;
+  };
+  outline(W - 0.028, LH - 0.028, 0.094, 0.0075, '#85878e', LH / 2, 0.0016);
+  outline(SW, SH, 0.035, 0.0045, '#47484e', SY, 0.0022);
 
   // ---------- the display: a desktop with the app, and a terminal in front of it ----------
   const PW = 4536, PH = 2946, K = PW / 3024, BAR = 74;      // canvas pixels; the capture is 1512 CSS px wide at 3x
@@ -97,8 +105,6 @@ window.makeMac = function (stage, V) {
     let x = 52 + g.measureText(name).width + 40; g.font = '500 27px "Inter"';
     for (const m of ['File', 'Edit', 'View', 'Window', 'Help']) { g.fillText(m, x, BAR / 2 + 1); x += g.measureText(m).width + 40; }
     g.textAlign = 'right'; g.fillText('Mon 21 Dec  9:41', 3024 - 52, BAR / 2 + 1); g.textAlign = 'left';
-    // The camera notch is a hole in the picture: the bezel's own glass shows through, so the two always match.
-    g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.roundRect(1512 - 185, -30, 370, BAR + 22, 20); g.fill();
     g.restore();
   };
   const image = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
