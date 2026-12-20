@@ -2,7 +2,7 @@
 
 ## Goal
 
-Publish this repo, then make a 45-second promo video for LinkedIn. After that, rename the product and keep building.
+Publish this repo, then make a 40-second promo video for LinkedIn. After that, rename the product and keep building.
 
 ## Now
 
