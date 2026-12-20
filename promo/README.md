@@ -1,16 +1,49 @@
 # Promo video
 
-The plan is in [`PLAN.md`](PLAN.md). The film project is in [`film/`](film): one `index.html` with its assets.
+A 40-second film of the product, made in code, so every word, time and colour can be changed and rendered again. It comes in two shapes:
+
+| File | Size | For |
+| --- | --- | --- |
+| `out/open-kitchen-4x5.mp4` | 1080 x 1350, 60 fps | LinkedIn feed |
+| `out/open-kitchen-16x9.mp4` | 1920 x 1080, 60 fps | README, YouTube |
+
+Git ignores `out/`. Finished videos belong in a GitHub Release.
+
+## Make a change
 
 You need Node.js 22, Google Chrome and FFmpeg.
 
 ```bash
-npx huashu-motion@0.6.1 studio promo/film     # preview; press C and click a frame to leave a comment
-npx huashu-motion@0.6.1 check promo/film      # find mistakes before rendering
-npx huashu-motion@0.6.1 render promo/film --fps 60 --silent
-promo/render-blur.sh promo/film               # final quality, with motion blur
+cd promo && npm install
+npm run studio          # preview in the browser; press C and click a frame to leave a comment
+./render.sh             # both videos, about 3 minutes on a 16 GB Mac
+./render.sh feed        # only the LinkedIn one ("wide" for the other)
 ```
 
-To let a coding agent edit the film, install the skill once with `npx skills add alchaincyf/huashu-motion`.
+| To change | Edit |
+| --- | --- |
+| The words | The fields in the studio, or the list at the top of `film/index.html` |
+| When things happen | `T` at the top of `film/film.js`, in seconds |
+| Where things sit, per shape | `L` in `film/film.js` |
+| The laptop | `film/macbook.js` |
+| The music | `OM.music` at the end of `film/film.js` |
 
-Titles, colours and timing are fields in the studio. Rendered videos land in `promo/film/out/`, which git ignores.
+`./sheet.sh film sheet.png 3 0,3,7.4` puts stills from those seconds on one picture, which is faster than rendering.
+
+## When the interface changes
+
+The film uses the real interface, not a drawing of it. Build the preview, then capture it again:
+
+```bash
+cd frontend && NEXT_PUBLIC_API_URL=fixtures NEXT_PUBLIC_BASE_PATH=/open-kitchen pnpm build
+cd ../promo && npx playwright install chromium && npm run capture
+```
+
+## How it works
+
+- `capture.mjs` clicks through the preview and saves each state of the board as HTML, plus two sharp screenshots for the laptop screen.
+- `film/film.js` draws any moment from its time alone. Cards glide between positions measured in the real page.
+- The 3D camera lands exactly where the flat one starts, so the change from laptop to live page is invisible.
+- Moving text sits on its own layer, drawn at twice the size. Without that, Chrome snaps it to whole pixels and slow moves stutter.
+
+The story and the claims to keep true are in [`PLAN.md`](PLAN.md). Sources and licences are in [`film/materials.md`](film/materials.md).

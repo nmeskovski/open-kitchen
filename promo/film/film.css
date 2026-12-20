@@ -1,0 +1,39 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--ground); }
+#film { position: relative; overflow: hidden; background: var(--ground); color: #f5f5f7; font-family: "Instrument Sans", sans-serif; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#film > *, #world, .at0 { position: absolute; left: 0; top: 0; }
+#gl, #page, #scrim { width: 100%; height: 100%; }
+#page { overflow: hidden; background: var(--ground); }
+#world { transform-origin: 0 0; }
+/* Moving things get their own layer: Chrome otherwise snaps text to whole pixels, and slow moves stutter. */
+#world, .floater, #fix, #fix .in, #chip, .cap p, #endcard > *, #cursor { will-change: transform; }
+
+/* captions */
+.cap { position: absolute; left: var(--cx); top: var(--cy); width: var(--cw); transform: translateY(var(--cshift)); font-weight: 600; font-size: var(--cs); line-height: 1.06; letter-spacing: -0.038em; text-wrap: balance; }
+.cap p { margin: 0; }
+.cap p + p { margin-top: 0.16em; }
+
+/* the mistake cards and the fix, floating above the board */
+#fix { position: absolute; left: 0; top: 0; overflow: hidden; background: #1c1c1e; box-sizing: border-box; box-shadow: 0 0 0 1.5px #38383a, 0 40px 120px #000a; }
+#fix .in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#fix .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(transparent, #1c1c1e); }
+#chip { position: absolute; left: 0; top: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; background: #0c0c0f; font-family: "JetBrains Mono", monospace; font-weight: 500; white-space: pre; transform-origin: 50% 50%; }
+#chip .cmd { position: relative; }
+#chip .strike { position: absolute; left: -0.1em; right: -0.1em; top: 50%; height: 0.1em; border-radius: 1em; background: #ff6b70; transform-origin: 0 50%; }
+#chip .verdict { display: flex; align-items: center; gap: 0.4em; padding: 0.3em 0.75em 0.34em 0.6em; border-radius: 2em; background: #17633c; color: #fff; font-family: "Instrument Sans", sans-serif; font-weight: 600; }
+#chip svg { width: 1.15em; height: 1.15em; }
+
+/* end card */
+#endcard { left: var(--cx) !important; top: var(--ey) !important; width: var(--cw); }
+#endcard p { margin: 0; }
+.brand { display: flex; align-items: center; gap: calc(var(--cs) * 0.3); font-size: var(--cs); letter-spacing: -0.038em; line-height: 1; }
+.brand b { font-weight: 600; white-space: nowrap; }
+#logo svg { display: block; height: calc(var(--cs) * 1.16); width: auto; }
+#promise { padding-top: calc(var(--cs) * 0.42); font-size: calc(var(--cs) * 0.5); line-height: 1.22; letter-spacing: -0.022em; font-weight: 500; text-wrap: balance; }
+#open { padding-top: calc(var(--cs) * 0.2); font-size: calc(var(--cs) * 0.36); color: #a6a6ac; letter-spacing: -0.012em; }
+#cta { display: inline-flex; align-items: center; gap: 0.6em; margin-top: calc(var(--cs) * 0.5); padding: 0.62em 1.05em 0.66em 0.7em; border-radius: 3em; background: #06c; font-size: calc(var(--cs) * 0.335); letter-spacing: -0.012em; white-space: nowrap; }
+#cta span { padding: 0.2em 0.7em 0.24em; border-radius: 2em; background: #fff; color: #0058b3; font-weight: 600; }
+#cta b { font-weight: 600; }
+#sample { padding-top: calc(var(--cs) * 0.4); font-size: calc(var(--cs) * 0.23); color: #b4b4ba; }
+
+#cursor { width: calc(var(--cs) * 0.5); height: auto; overflow: visible; filter: drop-shadow(0 5px 9px #000a); }
+#ripple { width: 0; height: 0; border-radius: 50%; }

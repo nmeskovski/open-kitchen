@@ -1,29 +1,29 @@
 # Promo video plan
 
-Status: waiting for approval. Only the laptop test shot in [`film/`](film) exists so far.
+Status: both versions are rendered. Open: your comments, then publishing.
 
 ## Goal
 
-A 45-second video for LinkedIn that anyone understands with the sound off. One message: **your AI agents stop being invisible, and stop repeating mistakes.**
+A 40-second video for LinkedIn that anyone understands with the sound off. One message: **your AI agents stop being invisible, and stop repeating mistakes.**
 
 ## Story
 
-One continuous camera move. Every scene is the real interface in dark mode, with the sample data from the live preview.
+One continuous camera move, with no cuts. Every scene is the real interface in dark mode, with the sample data from the live preview.
 
 | Time | What you see | Text on screen |
 | --- | --- | --- |
-| 0 to 5 s | A laptop opens in the dark. Its screen lights up with the board, and the camera glides into it. | Your AI agents work alone. |
-| 5 to 10 s | The board fills the frame. Cards settle into their columns. | Now see them all. |
-| 10 to 19 s | Glide to the glowing card: "Where should the Apple Pay button go?" A cursor picks an answer. The card turns green and drifts to Done. | They ask. Anyone answers. |
-| 19 to 24 s | Drift to another card. An agent has deleted a whole folder, and its quality ring turns red. | Mistakes happen. |
-| 24 to 32 s | Grok's fix unfolds from that card: what went wrong, the new rule, the approve button. A click. | Grok writes the fix. You approve. |
-| 32 to 38 s | Another agent tries the same command. A green "Prevented" badge settles on its card. | Blocked next time. |
-| 38 to 45 s | Pull back out of the screen to the laptop on the desk. Name, "Open source", and the GitHub address. | Imploa Factory |
+| 0 to 4 s | A MacBook. An agent has run `rm -rf shared/backups` and reports that all is clean. | Your AI agent just deleted the backups. And nobody saw it. |
+| 4 to 10 s | The screen turns into the board and the camera glides into it. | See every agent. Live. |
+| 10 to 17 s | "Where should the Apple Pay button go?" A cursor answers. The card moves to In progress, then Done. | One gets stuck? Anyone can answer. |
+| 17 to 20 s | Two cards lift off the board. Both agents deleted a whole folder. | The same mistake keeps coming back? |
+| 20 to 26 s | The card grows into Grok's fix. A click approves it. | Grok writes the fix. You approve it. |
+| 26 to 31 s | Another agent types `rm -rf data/orders`. It is struck out, and the card shows "Prevented". | Next time, it's blocked. |
+| 31 to 40 s | Back out of the screen to the MacBook, with the name and one address. | Imploa Factory. Try it. |
 
 ## How it should feel
 
 - **No cuts.** Each scene grows out of the one before it. The camera slows down and speeds up but never jumps.
-- **Soft edges.** Slow ease-in and ease-out, rounded corners, soft shadows, real motion blur. No flashes, no shakes, no whip pans.
+- **Soft edges.** Slow ease-in and ease-out, rounded corners, soft shadows. No motion blur: it made the interface look soft. No flashes, no shakes, no whip pans.
 - **Live elements.** Cards that move are rebuilt in code from the real interface, so they stay sharp at any zoom.
 - **One thing at a time.** One sentence on screen, at least 2 seconds each, large enough to read on a phone.
 - **Sound.** Calm music with a few quiet interface sounds. No voiceover.
@@ -43,21 +43,17 @@ The 4:5 version gets its own framing for every scene, not a crop. Finished video
 | --- | --- | --- |
 | Build and edit the film | [huashu-motion](https://github.com/alchaincyf/huashu-motion) 0.6.1, MIT | The film is one HTML file. Click a frame, type a change, and the agent edits that spot. |
 | 3D laptop | Three.js, included | The laptop is drawn in code, with no purchased model and no logo. |
-| Motion blur | FFmpeg | The tool's own blur option hangs on this 3D scene. Rendering four times slower and blending frames works. |
-| Music | The tool's library, starting with `calm-tech` | Read its licence again before publishing. |
+| Music | `calm-tech` from the tool's library | AI-generated, all rights waived. Never register it with Content ID or a similar service. |
 
 Rejected: screen recorders (every change means recording again), AI video generators (they invent interfaces), and Remotion (its licence changes with company size).
 
-## Steps
+## Next
 
-1. Approve this story and the laptop test shot.
-2. Capture the six screens and rebuild the moving cards.
-3. Build the 16:9 version without sound and review it.
-4. Add music and sounds, then your round of frame comments.
-5. Reframe for 4:5, render both, and check every second for jumps and unreadable text.
-6. Publish the repo and the preview, then post.
+1. Watch both videos with sound and comment.
+2. Make the repo public and check the live preview.
+3. Attach the videos to a GitHub Release, then post.
 
 ## Claims to keep true
 
-- Blocking works for Claude Code only, and only for commands that match a rule. That is why the text says "Blocked next time" and not "never again".
+- Blocking works for Claude Code only, and only for commands that match a rule. That is why the text says "Next time, it's blocked" over a matching command, and not "never again".
 - The data on screen is invented. The LinkedIn post should say "sample data".

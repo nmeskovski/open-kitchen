@@ -27,6 +27,9 @@ logs/
 
 # Promo video: renders go to GitHub Releases, tool history stays local
 promo/**/out/
+promo/.feed/
+promo/film/assets/sound.wav
+promo/film/assets/music/
 promo/**/.om/
 promo/**/index-*.png
 

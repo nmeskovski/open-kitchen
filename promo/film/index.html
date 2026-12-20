@@ -1,172 +1,66 @@
 <!doctype html>
 <html lang="en" data-om-signature="off" data-composition-variables='[
-  {"id":"screen","type":"string","label":"App capture, 1512x945 at 2x","default":"assets/board.png"},
-  {"id":"appName","type":"string","label":"App name in the menu bar","default":"Imploa Factory"},
-  {"id":"ground","type":"color","label":"Background","default":"#0a0a0c"},
+  {"id":"hookA","type":"string","label":"Opening, first line","default":"Your AI agent just deleted the backups."},
+  {"id":"hookB","type":"string","label":"Opening, second line","default":"And nobody saw it."},
+  {"id":"liveA","type":"string","label":"Board, first line","default":"See every agent."},
+  {"id":"liveB","type":"string","label":"Board, second line","default":"Live."},
+  {"id":"askA","type":"string","label":"Question, first line","default":"One gets stuck?"},
+  {"id":"askB","type":"string","label":"Question, second line","default":"Anyone can answer."},
+  {"id":"againA","type":"string","label":"Repeat mistake","default":"The same mistake keeps coming back?"},
+  {"id":"fixA","type":"string","label":"Fix, first line","default":"Grok writes the fix."},
+  {"id":"fixB","type":"string","label":"Fix, second line","default":"You approve it."},
+  {"id":"blockA","type":"string","label":"Blocked, first line","default":"Next time,"},
+  {"id":"blockB","type":"string","label":"Blocked, second line","default":"it&#8217;s blocked."},
+  {"id":"appName","type":"string","label":"Product name","default":"Imploa Factory"},
+  {"id":"promise","type":"string","label":"End card, one sentence","default":"One live board for your team&#8217;s AI agents."},
+  {"id":"open","type":"string","label":"End card, small line","default":"Open source, with more to come."},
+  {"id":"link","type":"string","label":"End card, address","default":"github.com/nmeskovski/open-kitchen"},
+  {"id":"ground","type":"color","label":"Background","default":"#0b0b0d"},
   {"id":"metal","type":"color","label":"Laptop colour","default":"#35363a"},
-  {"id":"openTo","type":"number","label":"Lid angle when open","default":108,"min":90,"max":130,"step":1},
-  {"id":"detail","type":"number","label":"Render detail (2 = slower, for stills)","default":1,"min":1,"max":2,"step":0.5},
-  {"id":"move","type":"number","label":"Camera move (seconds)","default":4.6,"min":3,"max":8,"step":0.1,"group":"Timing"},
-  {"id":"endHold","type":"number","label":"Hold at the end (seconds)","default":0.4,"min":0,"max":4,"step":0.1,"group":"Timing"}
+  {"id":"detail","type":"number","label":"Laptop render detail (2 = final, 1 = fast drafts)","default":2,"min":1,"max":2,"step":0.5}
 ]'>
 <head>
 <meta charset="utf-8">
-<title>MacBook test shot</title>
+<title>Imploa Factory promo</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/music/calm-tech.mp3","name":"calm-tech","start":0.298,"bpm":100,"confidence":0.749,"usable":true,"looped":false,"arranged":true,"arrange":{"score":-0.999,"pickup":0.298,"steps":[[0,0],[2.399,1],[4.799,2],[7.199,3],[9.599,4],[11.999,5],[14.399,6],[16.799,7],[19.199,8],[21.599,9],[23.999,10],[26.399,11],[28.799,12],[31.199,13],[33.6,83],[36,84],[38.4,85]],"joins":[[33.6,13,83,0.659]],"ending":{"kind":"natural","type":"cadence","bar":83,"bars":3,"chord":"B","tonic":true,"landing":36,"finalChord":38.4,"finalChordName":"E","accentBar":84,"musicEnds":39.485,"slack":0.115,"fromFilm":33.6,"decaySec":1.085}},"duration":39.6,"beats":[0,0.6,1.2,1.799,2.399,2.999,3.599,4.199,4.799,5.399,5.999,6.599,7.199,7.799,8.399,8.999,9.599,10.199,10.799,11.399,11.999,12.599,13.199,13.799,14.399,14.999,15.599,16.199,16.799,17.399,17.999,18.599,19.199,19.799,20.399,20.999,21.599,22.199,22.799,23.399,23.999,24.599,25.199,25.799,26.399,26.999,27.599,28.199,28.799,29.399,29.999,30.599,31.199,31.799,32.399,32.999,33.599,33.6,34.2,34.8,35.4,36,36.6,37.2,37.8,38.4,39],"downbeats":[0,2.399,4.799,7.199,9.599,11.999,14.399,16.799,19.199,21.599,23.999,26.399,28.799,31.199,33.599,33.6,36,38.4],"sections":[{"start":0,"end":2.399,"energy":0.5},{"start":2.399,"end":7.199,"energy":0.832},{"start":7.199,"end":11.999,"energy":0.643},{"start":11.999,"end":33.6,"energy":1},{"start":33.6,"end":38.4,"energy":0.605},{"start":38.4,"end":39.485,"energy":0.172}],"drops":[{"t":4.799,"score":0.315}]}</script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/om.js"></script>
 <script src="vendor/om-three.js"></script>
+<script src="assets/ui.js"></script>
 <style id="om-fonts">
 @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-700.woff2") format("woff2"); font-weight: 700; }
 </style>
-<style>
-  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--ground); }
-  #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
-  #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
-</style>
+<link rel="stylesheet" href="film.css">
 </head>
 <body>
-<!-- One unbroken move: the lid opens while the camera glides round and into the screen. Units: 1 = 10 cm. -->
+<!-- The same film in two shapes: render.sh swaps the size below for 1080x1350 to make the LinkedIn version. -->
 <div id="film" data-composition-id="film" data-width="1920" data-height="1080" data-fps="60">
-  <canvas id="gl" width="1920" height="1080" data-om-id="scene"></canvas>
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="39.6" data-track-index="8" data-volume="1"></audio>
+  <canvas id="gl" data-om-id="laptop-scene"></canvas>
+  <div id="page">
+    <div id="world"></div>
+  </div>
+  <div id="scrim"></div>
+  <div id="float"></div>
+  <div id="captions"></div>
+  <div id="endcard">
+    <div class="brand"><span id="logo"></span><b id="name"></b></div>
+    <p id="promise"></p>
+    <p id="open"></p>
+    <div id="cta"><span>Try it</span><b id="link"></b></div>
+    <p id="sample">Shown with sample data</p>
+  </div>
+  <div id="ripple"></div>
+  <svg id="cursor" viewBox="0 0 24 32" aria-hidden="true"><path d="M2 2 L2 25.5 L7.6 20.2 L11.2 28.8 L15.3 27.1 L11.7 18.7 L19.4 18.4 Z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
 </div>
-<script>
-  const V = OM.vars();
-  const D = V.move + V.endHold;
-  const rad = THREE.MathUtils.degToRad;
-  const stage = OM3.stage(document.getElementById('gl'), { background: V.ground, fov: 30, exposure: 1.12, envIntensity: 0.95 });
-  stage.renderer.setPixelRatio(V.detail); stage.renderer.setSize(1920, 1080, false);   // 1 is fast and still antialiased; 2 is for stills
-  const aniso = stage.renderer.capabilities.getMaxAnisotropy();
-  OM3.lights(stage, { span: 7, keyIntensity: 1.5, rimIntensity: 2.6 });
-  const floor = OM3.cyc(stage, { color: V.ground, y: 0, width: 300, depth: 60, radius: 45, height: 60, z: -2, roughness: 1 });
-  floor.material.envMapIntensity = 0.3;            // keep the studio off the floor, so the laptop is the brightest thing in frame
-
-  // ---------- helpers ----------
-  const rr = (w, h, r, S = THREE.Shape) => {
-    const s = new S(), x = -w / 2, y = -h / 2;
-    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r);
-    s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
-    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s;
-  };
-  const slab = (w, h, t, r, bevel) => {          // a milled plate in XY, centred, thickness t in Z
-    const g = new THREE.ExtrudeGeometry(rr(w - 2 * bevel, h - 2 * bevel, r - bevel), { depth: t - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 8, curveSegments: 32 });
-    g.translate(0, 0, -(t - 2 * bevel) / 2); return g;
-  };
-  const face = (w, h, r) => {                     // a flat rounded rectangle with 0–1 UVs
-    const g = new THREE.ShapeGeometry(rr(w, h, r), 24), p = g.attributes.position, uv = g.attributes.uv;
-    for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5);
-    return g;
-  };
-  const paint = (w, h, draw) => {
-    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t;
-  };
-  const metal = new THREE.MeshPhysicalMaterial({ color: V.metal, metalness: 0.92, roughness: 0.42, clearcoat: 0.12, clearcoatRoughness: 0.6 });
-  const black = new THREE.MeshStandardMaterial({ color: '#070708', roughness: 0.5 });
-  const add = (parent, geo, mat, x, y, z, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m; };
-
-  // ---------- base ----------
-  const W = 3.126, L = 2.212, BT = 0.108, LT = 0.042, TOP = BT + 0.012;
-  const mac = new THREE.Group(); stage.add(mac);
-  const base = new THREE.Group(); base.rotation.x = -Math.PI / 2; base.position.y = TOP - BT / 2; mac.add(base);   // XY here is the deck: +y is away from the user
-  add(base, slab(W, L, BT, 0.105, 0.016), metal, 0, 0, 0);
-  const deck = BT / 2 + 0.0008;
-  for (const [x, y] of [[-1.3, -0.85], [1.3, -0.85], [-1.3, 0.85], [1.3, 0.85]]) add(base, new THREE.CylinderGeometry(0.1, 0.1, 0.014, 40).rotateX(Math.PI / 2), black, x, y, -BT / 2 - 0.005);
-  add(base, face(0.42, 0.016, 0.0078), black, 0, -L / 2 + 0.012, deck, false);                                      // finger scoop at the front edge
-
-  // keyboard: well, keys, legends
-  const KW = 2.745, PITCH = (KW - 0.03) / 14.5, KH = PITCH, WELL = 6 * KH + 0.03, KY = 0.40;
-  add(base, face(KW, WELL, 0.045), new THREE.MeshStandardMaterial({ color: '#050506', roughness: 0.75 }), 0, KY, deck, false);
-  const ROWS = [
-    [['esc', 1.5], '', '', '', '', '', '', '', '', '', '', '', '', ''],
-    ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', ['delete', 1.5]],
-    [['tab', 1.5], 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', '\\'],
-    [['caps lock', 1.75], 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", ['return', 1.75]],
-    [['shift', 2.25], 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', ['shift', 2.25]],
-    ['fn', 'control', 'option', ['command', 1.25], ['', 5], ['command', 1.25], 'option', '‹', '⌃', '›'],
-  ];
-  const keyMat = new THREE.MeshPhysicalMaterial({ color: '#121214', roughness: 0.62, metalness: 0, clearcoat: 0.08, clearcoatRoughness: 0.7 });
-  const keyGeo = new Map(), labels = [];
-  const GAP = 0.021, KT = 0.016;
-  ROWS.forEach((row, r) => {
-    let x = -KW / 2 + 0.015;
-    for (const k of row) {
-      const [text, units] = Array.isArray(k) ? k : [k, 1], w = units * PITCH - GAP, h = KH - GAP, id = units;
-      if (!keyGeo.has(id)) keyGeo.set(id, slab(w, h, KT, 0.026, 0.004));
-      const cx = x + (units * PITCH) / 2, cy = KY + WELL / 2 - 0.015 - KH * (r + 0.5);
-      add(base, keyGeo.get(id), keyMat, cx, cy, deck + KT / 2, false);
-      if (text) labels.push([text, cx, cy, w]);
-      x += units * PITCH;
-    }
-  });
-  const legends = paint(4096, Math.round((4096 * WELL) / KW), () => {});
-  OM3.ready(document.fonts.load('500 40px "Inter"').then(() => {
-    const c = legends.image, g = c.getContext('2d'), s = c.width / KW;
-    g.fillStyle = '#e9e9ee'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    for (const [text, cx, cy, w] of labels) {
-      const long = text.length > 1; g.font = `500 ${long ? 44 : 88}px "Inter"`;
-      g.fillText(text, (cx + KW / 2) * s, (WELL / 2 - (cy - KY)) * s + (long ? 48 : 4), w * s * 0.9);
-    }
-    legends.needsUpdate = true;
-  }));
-  const legendMat = new THREE.MeshBasicMaterial({ map: legends, transparent: true, toneMapped: false, opacity: 0.8 });
-  add(base, face(KW, WELL, 0.045), legendMat, 0, KY, deck + KT + 0.0012, false);
-
-  // trackpad and speaker grilles
-  const padEdge = new THREE.MeshStandardMaterial({ color: '#0d0d0f', roughness: 0.6, metalness: 0.4 });
-  add(base, face(1.316, 0.816, 0.047), padEdge, 0, -0.66, deck, false);
-  add(base, face(1.305, 0.805, 0.042), new THREE.MeshPhysicalMaterial({ color: V.metal, metalness: 0.75, roughness: 0.36, clearcoat: 0.25, clearcoatRoughness: 0.4 }), 0, -0.66, deck + 0.0009, false);
-  const dots = paint(256, 2560, (g, w, h) => { g.fillStyle = '#000'; for (let y = 10; y < h; y += 20) for (let x = 10 + ((y / 20) % 2 ? 10 : 0); x < w; x += 20) { g.beginPath(); g.arc(x, y, 5.2, 0, 7); g.fill(); } });
-  for (const sx of [-1, 1]) add(base, new THREE.PlaneGeometry(0.112, 1.12), new THREE.MeshStandardMaterial({ map: dots, transparent: true, roughness: 0.9 }), sx * (W / 2 - 0.1), KY, deck, false);
-
-  // ---------- lid: stands in XY with the screen towards +z, turns about its bottom edge ----------
-  const HZ = -L / 2 + 0.05, HY = TOP + 0.012;
-  add(mac, new THREE.CylinderGeometry(0.034, 0.034, 2.62, 48).rotateZ(Math.PI / 2), black, 0, TOP - 0.006, HZ - 0.004);
-  const lid = new THREE.Group(); lid.position.set(0, HY, HZ); mac.add(lid);
-  const LH = 2.16, SW = 3.024, SH = SW / (3024 / 1964), SY = 0.085 + SH / 2;
-  add(lid, slab(W, LH, LT, 0.105, 0.012), metal, 0, LH / 2, -LT / 2);
-  add(lid, face(W - 0.028, LH - 0.028, 0.094), new THREE.MeshPhysicalMaterial({ color: '#020203', roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }), 0, LH / 2, 0.0012, false);
-
-  const BAR = 74;                                  // menu bar height in screen pixels; the capture fills the rest (3024x1890)
-  const display = paint(3024, 1964, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); });
-  const shot = new Image();
-  OM3.ready(Promise.all([new Promise((ok, no) => { shot.onload = ok; shot.onerror = no; shot.src = V.screen; }), document.fonts.load('600 27px "Inter"')]).then(() => {
-    const g = display.image.getContext('2d');
-    g.drawImage(shot, 0, BAR, 3024, 1890);
-    g.fillStyle = '#17171a'; g.fillRect(0, 0, 3024, BAR);
-    g.fillStyle = '#f2f2f5'; g.textBaseline = 'middle'; g.font = '700 27px "Inter"'; g.fillText(V.appName, 52, BAR / 2 + 1);
-    let x = 52 + g.measureText(V.appName).width + 40; g.font = '500 27px "Inter"';
-    for (const m of ['File', 'Edit', 'View', 'Window', 'Help']) { g.fillText(m, x, BAR / 2 + 1); x += g.measureText(m).width + 40; }
-    g.textAlign = 'right'; g.fillText('Mon 21 Dec  9:41', 3024 - 52, BAR / 2 + 1);
-    g.fillStyle = '#000'; g.beginPath(); g.roundRect(1512 - 185, -30, 370, BAR + 22, 20); g.fill();   // the camera notch
-    display.needsUpdate = true;
-  }));
-  const screenMat = new THREE.MeshBasicMaterial({ map: display, toneMapped: false });
-  add(lid, face(SW, SH, 0.035), screenMat, 0, SY, 0.0026, false);
-  const glow = new THREE.PointLight('#b9c8f5', 0, 6, 1.2); glow.position.set(0, SY + 0.55, 0.5); lid.add(glow);
-  OM3.region('laptop', mac, stage, 'MacBook');
-
-  // ---------- one camera, one move ----------
-  const back = V.openTo - 90;
-  const AIM = SY + 0.058;                          // up the lid from its hinge: lands with the top of the app at the top of the frame
-  const centre = [0, HY + AIM * Math.cos(rad(back)), HZ - AIM * Math.sin(rad(back))];
-  const fill = (SW / (16 / 9)) / (2 * Math.tan(rad(15)));                                                       // distance at which the screen is as wide as the frame
-  const tl = gsap.timeline({ paused: true });
-  const cam = OM.space(stage.camera, { fov: 30 });
-  cam.set({ target: [0, 0.62, -0.1], distance: 8.4, yaw: -34, pitch: 11, roll: 0 });
-  tl.addLabel('scene:open', 0);
-  cam.to(tl, 0, { target: centre, distance: fill, yaw: 0, pitch: back, roll: 0, duration: V.move, ease: 'power2.inOut' });
-  const m = { lid: 14, on: 0.12 };
-  tl.fromTo(m, { lid: 14 }, { lid: V.openTo, duration: V.move * 0.68, ease: 'sine.inOut' }, 0)
-    .fromTo(m, { on: 0.12 }, { on: 1, duration: V.move * 0.42, ease: 'sine.inOut' }, V.move * 0.1)
-    .to({}, { duration: 0 }, D);
-  OM3.film(stage, tl, D, cam, () => {
-    lid.rotation.x = rad(90 - m.lid);
-    screenMat.color.setScalar(m.on);
-    glow.intensity = 0.42 * m.on;
-    legendMat.opacity = 0.25 + 0.55 * m.on;
-  });
-  window.__timelines['film'] = tl;
-</script>
+<script src="macbook.js"></script>
+<script src="film.js"></script>
 </body>
 </html>
