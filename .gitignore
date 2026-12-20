@@ -29,6 +29,7 @@ logs/
 promo/**/out/
 promo/.feed/
 promo/film/assets/sound.wav
+promo/film/assets/music.beats.json
 promo/film/assets/music/
 promo/**/.om/
 promo/**/index-*.png
