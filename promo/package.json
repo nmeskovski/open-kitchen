@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "capture": "node capture.mjs",
+    "prestudio": "./music.sh",
     "studio": "om studio film",
+    "precheck": "./music.sh",
     "check": "om check film",
     "render": "./render.sh"
   },
