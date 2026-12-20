@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-om-signature="off" data-composition-variables='[
+  {"id":"hookA","type":"string","label":"Opening, first line","default":"Your AI agent just deleted the backups."},
+  {"id":"hookB","type":"string","label":"Opening, second line","default":"And nobody saw it."},
+  {"id":"liveA","type":"string","label":"Board, first line","default":"See every agent."},
+  {"id":"liveB","type":"string","label":"Board, second line","default":"Live."},
+  {"id":"askA","type":"string","label":"Question, first line","default":"One gets stuck?"},
+  {"id":"askB","type":"string","label":"Question, second line","default":"Anyone can answer."},
+  {"id":"againA","type":"string","label":"Repeat mistake","default":"The same mistake keeps coming back?"},
+  {"id":"fixA","type":"string","label":"Fix, first line","default":"Grok writes the fix."},
+  {"id":"fixB","type":"string","label":"Fix, second line","default":"You approve it."},
+  {"id":"blockA","type":"string","label":"Blocked, first line","default":"Next time,"},
+  {"id":"blockB","type":"string","label":"Blocked, second line","default":"it&#8217;s blocked."},
+  {"id":"appName","type":"string","label":"Product name","default":"Imploa Factory"},
+  {"id":"promise","type":"string","label":"End card, one sentence","default":"One live board for your team&#8217;s AI agents."},
+  {"id":"open","type":"string","label":"End card, small line","default":"Open source, with more to come."},
+  {"id":"link","type":"string","label":"End card, address","default":"github.com/nmeskovski/open-kitchen"},
+  {"id":"ground","type":"color","label":"Background","default":"#0b0b0d"},
+  {"id":"metal","type":"color","label":"Laptop colour","default":"#35363a"},
+  {"id":"detail","type":"number","label":"Laptop render detail (2 = final, 1 = fast drafts)","default":2,"min":1,"max":2,"step":0.5}
+]'>
+<head>
+<meta charset="utf-8">
+<title>Imploa Factory promo</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/music/film-cut.wav","name":"film-cut","start":0,"bpm":118.03,"confidence":0.898,"usable":true,"looped":false,"duration":40.2,"beats":[0.03,0.539,1.047,1.555,2.064,2.572,3.08,3.589,4.097,4.605,5.114,5.622,6.13,6.639,7.147,7.655,8.164,8.672,9.18,9.689,10.197,10.705,11.214,11.722,12.23,12.739,13.247,13.755,14.264,14.772,15.28,15.789,16.297,16.805,17.314,17.822,18.33,18.839,19.347,19.855,20.364,20.872,21.38,21.889,22.397,22.905,23.414,23.922,24.43,24.939,25.447,25.955,26.464,26.972,27.48,27.989,28.497,29.005,29.514,30.022,30.53,31.039,31.547,32.055,32.564,33.072,33.58,34.089,34.597,35.105,35.614,36.122,36.63,37.139,37.647,38.155,38.664,39.172,39.68,40.189,40.697,41.206,41.714,42.222,42.731,43.239,43.747,44.256],"downbeats":[0.03,2.064,4.097,6.13,8.164,10.197,12.23,14.264,16.297,18.33,20.364,22.397,24.43,26.464,28.497,30.53,32.564,34.597,36.63,38.664,40.697,42.731],"sections":[{"start":0,"end":6.13,"energy":0.182},{"start":6.13,"end":24.43,"energy":0.655},{"start":24.43,"end":32.564,"energy":1},{"start":32.564,"end":36.63,"energy":0.706},{"start":36.63,"end":44.76,"energy":0.201}],"drops":[{"t":8.164,"score":0.333},{"t":24.43,"score":0.245},{"t":16.297,"score":0.153}]}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="vendor/om-three.js"></script>
+<script src="assets/ui.js"></script>
+<style id="om-fonts">
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-700.woff2") format("woff2"); font-weight: 700; }
+</style>
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<!-- The same film in two shapes: render.sh swaps the size below for 1080x1350 to make the LinkedIn version. -->
+<div id="film" data-composition-id="film" data-width="1920" data-height="1080" data-fps="60">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="40.2" data-track-index="8" data-volume="1"></audio>
+  <canvas id="gl" data-om-id="laptop-scene"></canvas>
+  <div id="page">
+    <div id="world"></div>
+  </div>
+  <div id="scrim"></div>
+  <div id="float"></div>
+  <div id="captions"></div>
+  <div id="endcard">
+    <div class="brand"><span id="logo"></span><b id="name"></b></div>
+    <p id="promise"></p>
+    <p id="open"></p>
+    <div id="cta"><span>Try it</span><b id="link"></b></div>
+    <p id="sample">Shown with sample data</p>
+  </div>
+  <div id="ripple"></div>
+  <svg id="cursor" viewBox="0 0 24 32" aria-hidden="true"><path d="M2 2 L2 25.5 L7.6 20.2 L11.2 28.8 L15.3 27.1 L11.7 18.7 L19.4 18.4 Z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div>
+<script src="macbook.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

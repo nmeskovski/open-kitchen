@@ -28,7 +28,7 @@ Break none of these, even if a task seems to need it. Stop and ask the human ins
 - **The product:** `SPEC.md` (scope, data contract, endpoints, scorers).
 - **The contract:** `backend/app/schemas.py`. The frontend mirror is `frontend/src/lib/contract.ts`; change both together.
 - **Domain:** use the terms in `GLOSSARY.md` exactly. Hard-to-reverse decisions live in `docs/adr/`. Both follow `docs/agents/domain.md`.
-- **Promo video:** `promo/` (the plan and, later, the video project).
+- **Promo video:** `promo/` (start with `promo/README.md`).
 - **Research:** `docs/research/YYYY-MM-DD-<topic>.md`, cited, with verified vs unverified claims marked.
 - **Skills** live in `.claude/skills/` (Grok Build's terminal UI sees them through the `.grok/skills` symlink). `docs/agents/skills.md` explains which skill fits which stage.
 
