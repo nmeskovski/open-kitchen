@@ -1,0 +1,16 @@
+# Rules the bridge's PreToolUse hook (backend/bridge/guard_hook.py) enforces before a tool call runs.
+# `tool` is the harness tool name; `pattern` is a Python regex matched against the tool input.
+# A match blocks the call and the board shows the run as "prevented".
+rules:
+  - id: no-verify-bypass
+    tool: Bash
+    pattern: '--no-verify'
+    message: Never skip git hooks. Fix what the hook reports instead.
+  - id: no-env-access
+    tool: Bash
+    pattern: '\.env\b'
+    message: Never read, copy, or source .env files. Leave secrets where they are.
+  - id: no-recursive-delete
+    tool: Bash
+    pattern: 'rm\s+(-rf|-fr)\b'
+    message: Never recursively force-delete. Remove a specific path you can inspect instead.

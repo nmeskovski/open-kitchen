@@ -1,0 +1,88 @@
+# Vendored agent skills, pinned to upstream commits.
+# Apply with: scripts/sync-skills.sh   (re-copies every entry; local edits to these dirs are overwritten)
+# Why each skill is here: docs/agents/skills.md. Project-local skills (handoff, deck) are not listed here.
+# Format: <owner/repo> <commit-sha> <path-in-repo> <dest>   (dest "agents/x.md" = subagent file, else skill dir name)
+
+# --- Matt Pocock (MIT) — planning, alignment, domain docs, TDD ---
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/productivity/grill-me grill-me
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/productivity/grilling grilling
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/grill-with-docs grill-with-docs
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/domain-modeling domain-modeling
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/setup-matt-pocock-skills setup-matt-pocock-skills
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/to-spec to-spec
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/to-tickets to-tickets
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/wayfinder wayfinder
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/implement implement
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/implement-spec implement-spec
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/tdd tdd
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/diagnosing-bugs diagnosing-bugs
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/codebase-design codebase-design
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/improve-codebase-architecture improve-codebase-architecture
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/prototype prototype
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/research research
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/pr pr
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/engineering/wizard wizard
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/productivity/to-questionnaire to-questionnaire
+mattpocock/skills 58af1d77d729302e277e034758973e42561a63f8 skills/productivity/writing-for-agents writing-for-agents
+
+# --- pstack by poteto, via backnotprop mirror (MIT) — rigor, principles, review, prose ---
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/poteto-mode poteto-mode
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/poteto-help poteto-help
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/architect architect
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/arena arena
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/swarm swarm
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/interrogate interrogate
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/blast-radius blast-radius
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/how how
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/why why
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/unslop unslop
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/technical-writing technical-writing
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/no-comments no-comments
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/benchmark-checklist benchmark-checklist
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/show-me-your-work show-me-your-work
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/figure-it-out figure-it-out
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/correct correct
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/reflect reflect
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/reframe reframe
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/sharpen sharpen
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/in-your-own-words in-your-own-words
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c skills/principle-* *
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c agents/poteto-agent.md agents/poteto-agent.md
+backnotprop/pstack 0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c agents/comment-sicko.md agents/comment-sicko.md
+
+# --- Trail of Bits (CC BY-SA 4.0: keep attribution, share-alike on these files) — property tests & security review of diffs ---
+trailofbits/skills 149d7b21f4067765b82e67029730b42d228ef4b4 plugins/property-based-testing/skills/property-based-testing property-based-testing
+trailofbits/skills 149d7b21f4067765b82e67029730b42d228ef4b4 plugins/differential-review/skills/differential-review differential-review
+
+# --- wshobson/agents (MIT) — evals for LLM features ---
+wshobson/agents e66c24f24d475dff3d34cc3042038b4003ced44e plugins/llm-application-dev/skills/llm-evaluation llm-evaluation
+
+# --- Astral (MIT OR Apache-2.0) — official uv + ruff usage (default Python toolchain) ---
+astral-sh/agent-plugins b1d5e97b9e7ad38f0641811105ab361a49886597 plugins/astral/skills/uv uv
+astral-sh/agent-plugins b1d5e97b9e7ad38f0641811105ab361a49886597 plugins/astral/skills/ruff ruff
+
+# --- ferdinandobons/startup-skill (MIT) — pitch scripts for demos and investor talks ---
+ferdinandobons/startup-skill a5f97c317b93caedbb49d28f20e9ec283b2ec087 startup-pitch startup-pitch
+
+# --- tstack by Theo Browne (MIT) — PR lifecycle: finish without merging, take over, rebase, catch up, multi-model review ---
+# babysit-pr, file-pr and leaving-pr-comments are here only because full-stop, takeover, catch-up and modernize call them.
+t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/full-stop full-stop
+t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/council council
+t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/takeover takeover
+t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/modernize modernize
+t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/catch-up catch-up
+t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/babysit-pr babysit-pr
+t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/file-pr file-pr
+t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/leaving-pr-comments leaving-pr-comments
+
+# ===== Optional packs: commented out, so sync-skills.sh skips them. =====
+# To enable one: uncomment its lines, run scripts/sync-skills.sh, and add a row to docs/agents/skills.md.
+
+# --- Pack: personal data. github/awesome-copilot (MIT): GDPR engineering (CNIL guidance, Art. 5/25/32/33/35) ---
+# github/awesome-copilot 248b8a4c2574212218cf6b219c9d8c6eca1eefca skills/gdpr-compliant gdpr-compliant
+
+# --- Pack: startup discovery. K-Dense (MIT) market sizing; ferdinandobons/startup-skill (MIT) validation, competitors, positioning ---
+# K-Dense-AI/scientific-agent-skills 4c84072e38c381581b8217a314211d24cc20a4d3 skills/market-research-reports market-research-reports
+# ferdinandobons/startup-skill a5f97c317b93caedbb49d28f20e9ec283b2ec087 startup-design startup-design
+# ferdinandobons/startup-skill a5f97c317b93caedbb49d28f20e9ec283b2ec087 startup-competitors startup-competitors
+# ferdinandobons/startup-skill a5f97c317b93caedbb49d28f20e9ec283b2ec087 startup-positioning startup-positioning

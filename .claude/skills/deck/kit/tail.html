@@ -1,0 +1,110 @@
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll('.slide'));
+  var counter = document.getElementById('counter');
+  var bar = document.getElementById('bar');
+  var total = slides.length;
+  var cur = 0, step = 0;
+
+  slides.forEach(function (s, i) {
+    var max = 0;
+    s.querySelectorAll('[data-step]').forEach(function (e) { max = Math.max(max, +e.dataset.step); });
+    s.steps = max;
+    s.dataset.print = (i + 1) + ' / ' + total;
+  });
+
+  function apply(s, k) {
+    s.querySelectorAll('[data-step]').forEach(function (e) {
+      e.classList.toggle('off', +e.dataset.step > k);
+    });
+  }
+
+  function render(changed) {
+    var s = slides[cur];
+    if (changed) {
+      s.classList.add('instant');
+      slides.forEach(function (x, i) { x.classList.toggle('active', i === cur); });
+      apply(s, step);
+      void s.offsetWidth;
+      s.classList.remove('instant');
+    } else {
+      apply(s, step);
+    }
+    var dots = '';
+    for (var i = 0; i < s.steps; i++) dots += '<i class="' + (i < step ? 'on' : '') + '"></i>';
+    counter.innerHTML = (s.steps ? '<span class="dots" title="steps">' + dots + '</span>' : '') +
+      '<span>' + (cur + 1) + ' / ' + total + '</span>';
+    bar.style.width = (100 * (cur + 1) / total) + '%';
+    try { history.replaceState(null, '', '#' + (cur + 1) + (step ? '.' + step : '')); } catch (e) { /* file:// may refuse */ }
+  }
+
+  function go(i, atStep) {
+    var n = Math.max(0, Math.min(total - 1, i));
+    if (n !== cur) apply(slides[cur], 0);
+    cur = n;
+    step = atStep === 'end' ? slides[cur].steps : Math.max(0, Math.min(slides[cur].steps, atStep || 0));
+    render(true);
+  }
+  function next() {
+    if (step < slides[cur].steps) { step++; render(false); }
+    else if (cur < total - 1) go(cur + 1, 0);
+  }
+  function prev() {
+    if (step > 0) { step--; render(false); }
+    else if (cur > 0) go(cur - 1, 'end');
+  }
+
+  function fit() {
+    var k = Math.min(window.innerWidth / 1200, window.innerHeight / 675);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+  }
+  function fromHash() {
+    var m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+    return m ? [+m[1] - 1, m[2] ? +m[2] : 0] : [0, 0];
+  }
+  function toggleFullscreen() {
+    var d = document;
+    var p = d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen && d.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
+        e.preventDefault(); if (e.shiftKey && e.key === ' ') prev(); else next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); go(0, 0); break;
+      case 'End': e.preventDefault(); go(total - 1, 0); break;
+      case 'f': case 'F': toggleFullscreen(); break;
+    }
+  });
+  stage.addEventListener('click', function (e) { if (e.shiftKey) prev(); else next(); });
+  var tx = null;
+  stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () {
+    var h = fromHash();
+    if (h[0] !== cur || h[1] !== step) go(h[0], h[1]);
+  });
+
+  fit();
+  var h0 = fromHash();
+  cur = Math.max(0, Math.min(total - 1, h0[0]));
+  step = Math.max(0, Math.min(slides[cur].steps, h0[1]));
+  slides.forEach(function (s) { apply(s, 0); });
+  render(true);
+})();
+</script>
+</body>
+</html>

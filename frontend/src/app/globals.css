@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+/* Imploa Factory tokens. Neutral surfaces, never tinted: colour is a deep accent on
+   text, dots, borders and small solid fills. Blue asks for a decision, green is good,
+   garnet is wrong, 15px minimum. Every text token is at least 4.5:1 on
+   canvas, card, hover and its own -bg. `static` emits tokens even if only used inline. */
+@theme static {
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-canvas: #f5f5f7;
+  --color-card: #ffffff;
+  --color-elevated: #ffffff;
+  --color-line: #e5e5ea;
+  --color-line-strong: #d2d2d7;
+  --color-hover: #f2f2f5;
+  --color-ink: #1d1d1f;
+  --color-ink-2: #424245;
+  --color-ink-3: #68686d;
+
+  --color-blue: #0058b3;
+  --color-blue-bg: #f2f2f5;
+  --color-blue-line: #d2d2d7;
+  --color-decide: #0058b3;
+  --color-decide-bg: #f2f2f5;
+  --color-decide-line: #d2d2d7;
+  --color-green: #17633c;
+  --color-green-bg: #f2f2f5;
+  --color-green-line: #d2d2d7;
+  --color-red: #8c2f3c;
+  --color-red-bg: #f2f2f5;
+  --color-red-line: #d2d2d7;
+
+  --color-note: #f7f7f9;
+  --color-note-line: #d2d2d7;
+  --color-attention: #ffffff;
+  --color-question: #1d1d1f;
+  --color-diff-add-bg: #e4ece8;
+  --color-diff-del-bg: #efe6e8;
+  --color-diff-add: #124f30;
+  --color-diff-del: #74232f;
+  --color-scrim: rgb(0 0 0 / 0.28);
+
+  /* Nothing on screen goes below 15px. */
+  --text-xs: 15px;
+  --text-xs--line-height: 1.4;
+  --text-sm: 15px;
+  --text-sm--line-height: 1.45;
+  --text-base: 16px;
+  --text-base--line-height: 1.5;
+}
+
+:root {
+  /* Solid fill behind white text, the same in both themes. */
+  --blue-fill: #0066cc;
+  --blue-fill-hover: #0058b3;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 2px 8px rgb(0 0 0 / 0.03);
+
+  --chart-1: #1f66b8;
+  --chart-2: #2a7a52;
+  --chart-3: #5a6577;
+  --chart-4: #4a4a9c;
+  --chart-5: #1f6f7b;
+  --chart-6: #a8a8b0;
+
+  --ring-track: #e9e9ed;
+  --ring-empty: #d2d2d7;
+  --glow-near: #0066cc2b;
+  --glow-far: #0066cc12;
+  --pulse: #17633c55;
+  --pulse-end: #17633c00;
+  --selection: #c9d8ea;
+}
+
+/* Dark theme: the same tokens, other values. Set on <html> by layout.tsx and the sidebar toggle. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #0b0b0d;
+  --color-card: #1c1c1e;
+  --color-elevated: #2c2c2e;
+  --color-line: #38383a;
+  --color-line-strong: #545458;
+  --color-hover: #2c2c2e;
+  --color-ink: #f5f5f7;
+  --color-ink-2: #d1d1d6;
+  --color-ink-3: #a6a6ac;
+
+  --color-blue: #58a6ff;
+  --color-blue-bg: #2c2c2e;
+  --color-blue-line: #48484a;
+  --color-decide: #58a6ff;
+  --color-decide-bg: #2c2c2e;
+  --color-decide-line: #48484a;
+  --color-green: #4fb885;
+  --color-green-bg: #2c2c2e;
+  --color-green-line: #48484a;
+  --color-red: #d96b75;
+  --color-red-bg: #232325;
+  --color-red-line: #48484a;
+
+  --color-note: #242426;
+  --color-note-line: #48484a;
+  --color-attention: #1c1c1e;
+  --color-question: #f5f5f7;
+  --color-diff-add-bg: #1d2f27;
+  --color-diff-del-bg: #35242a;
+  --color-diff-add: #a9d9c0;
+  --color-diff-del: #e6b3ba;
+  --color-scrim: rgb(0 0 0 / 0.6);
+
+  --card-shadow: 0 0 #0000;
+
+  --chart-1: #4189db;
+  --chart-2: #3f9c70;
+  --chart-3: #8390a4;
+  --chart-4: #7675c9;
+  --chart-5: #3b94a1;
+  --chart-6: #6c6c72;
+
+  --ring-track: #3a3a3c;
+  --ring-empty: #636366;
+  --glow-near: #58a6ff33;
+  --glow-far: #58a6ff14;
+  --pulse: #4fb88559;
+  --pulse-end: #4fb88500;
+  --selection: #2d4d70;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--selection);
+}
+
+@layer base {
+  :where(a, button, summary, [tabindex], [role="button"]):focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card;
+    box-shadow: var(--card-shadow);
+  }
+  .card-title {
+    @apply text-[17px] leading-snug font-semibold tracking-tight text-ink;
+  }
+  .num {
+    @apply tabular-nums;
+  }
+  .kpi {
+    @apply text-[34px] leading-[1.1] font-semibold tracking-[-0.022em] text-ink tabular-nums;
+  }
+  .btn {
+    @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-line-strong bg-card px-4 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  /* use as "btn btn-primary" */
+  .btn-primary {
+    @apply border-transparent bg-(--blue-fill) text-white hover:bg-(--blue-fill-hover);
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent;
+  }
+  .btn-sm {
+    @apply h-9 px-3;
+  }
+  .icon-btn {
+    @apply inline-grid size-9 shrink-0 place-items-center rounded-full border border-transparent text-ink-2 transition-colors duration-200 hover:bg-hover;
+  }
+  .pill {
+    @apply inline-flex h-9 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-ink-2 transition-colors duration-200 hover:bg-hover;
+  }
+  .pill-active {
+    @apply bg-ink text-white hover:bg-ink;
+  }
+  .badge {
+    @apply inline-flex h-7 items-center gap-1.5 rounded-full border border-line px-2.5 text-[15px] leading-none font-medium whitespace-nowrap text-ink-2;
+  }
+  /* use as "badge badge-green" */
+  .badge-blue {
+    @apply border-blue-line bg-blue-bg text-blue;
+  }
+  .badge-green {
+    @apply border-green-line bg-green-bg text-green;
+  }
+  .badge-decide {
+    @apply border-decide-line bg-decide-bg text-decide;
+  }
+  .badge-red {
+    @apply border-red-line bg-red-bg text-red;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line-strong bg-card px-3.5 py-2.5 text-base transition-[border-color,box-shadow] duration-200 outline-none placeholder:text-ink-3 focus:border-blue focus:ring-3 focus:ring-blue/20;
+  }
+  .label {
+    @apply text-[15px] font-medium text-ink-3;
+  }
+  .eyebrow {
+    @apply text-[15px] font-medium text-ink-3;
+  }
+}
+
+.avatar-tile {
+  background: var(--tile);
+}
+
+/* Dark-only fixes. Unlayered on purpose, so they beat the utilities they correct.
+   Ink, blue, decide, green and red turn light in dark mode, so solid fills that carry white text
+   need their own dark value. Empty elements (status dots, bars) keep the light one. */
+html[data-theme="dark"] {
+  .bg-ink:not(:empty),
+  .pill-active {
+    background-color: #48484a;
+    color: #ffffff;
+  }
+  .border-ink {
+    border-color: #8e8e93;
+  }
+  .hover\:bg-ink:hover,
+  .hover\:bg-ink-2:hover {
+    background-color: #545458;
+  }
+  .bg-blue.text-white {
+    background-color: var(--blue-fill);
+    border-color: var(--blue-fill);
+  }
+  .bg-decide.text-white {
+    background-color: var(--blue-fill);
+    border-color: var(--blue-fill);
+  }
+  .bg-green.text-white {
+    background-color: #17633c;
+    border-color: #17633c;
+  }
+  .bg-red.text-white {
+    background-color: #8c2f3c;
+    border-color: #8c2f3c;
+  }
+  option {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+  }
+  /* Literal colours in pages that have no token for them. */
+  [class~="text-[#7f1d1d]"] {
+    color: var(--color-diff-del);
+  }
+  [class~="text-[#14532d]"] {
+    color: var(--color-diff-add);
+  }
+  [class~="hover:bg-[#fcfcfc]"]:hover:not(:target, :has(:target)) {
+    background-color: #242426;
+  }
+}
+
+/* while a board card is dragged */
+body.dragging-card,
+body.dragging-card * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* a task that needs a decision glows blue */
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px var(--color-decide),
+      0 0 0 4px var(--glow-near);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px var(--color-decide),
+      0 0 0 9px var(--glow-far);
+  }
+}
+.glow {
+  border-color: var(--color-decide);
+  animation: glow 2.2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--pulse);
+  }
+  70% {
+    box-shadow: 0 0 0 7px var(--pulse-end);
+  }
+  100% {
+    box-shadow: 0 0 0 0 var(--pulse-end);
+  }
+}
+.dot-live {
+  animation: live-pulse 2s infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.25s ease-out both;
+}
+
+/* Sidebar text waits for the sidebar to finish widening (200ms), then fades in.
+   The animation restarts each time the label stops being display:none. */
+@keyframes label-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sidebar-label {
+  animation: label-in 0.16s ease-out 0.18s both;
+}
+
+/* Phones and tablets (below lg). Unlayered, so these beat utilities such as size-8 or h-9.
+   Desktop never sees any of it. */
+@media (width < 64rem) {
+  /* The document scrolls, not a box inside it. */
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+  }
+  body {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Thumb-sized controls: at least 44 by 44. */
+  .btn,
+  .btn-sm,
+  .pill {
+    min-height: 44px;
+  }
+  .btn-sm {
+    height: 44px;
+  }
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .pill {
+    height: auto;
+  }
+  /* 16px stops iOS Safari zooming into a focused field. */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  /* Hover-only actions stay visible on touch screens. */
+  .touch-reveal {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-label,
+  .glow,
+  .dot-live,
+  .rise,
+  .animate-pulse {
+    animation: none;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
+}

@@ -1,0 +1,31 @@
+# open-kitchen (Imploa Factory)
+
+> A shared web board for teams that use coding agents. See every teammate's Claude Code and Codex runs live, answer an agent's question from any device, pin human-only sticky notes, and let Grok turn recurring mistakes into a reviewed pull request against `factory/`.
+
+## Start here
+
+- [README.md](README.md): what it does and how to run it
+- [SPEC.md](SPEC.md): scope, data contract, endpoints, scorers
+- [GLOSSARY.md](GLOSSARY.md): exact terms used in code and UI
+- [AGENTS.md](AGENTS.md): rules for coding agents working here
+
+## Code
+
+- [backend/app/main.py](backend/app/main.py): FastAPI server for REST, WebSocket, replay and the static board
+- [backend/app/schemas.py](backend/app/schemas.py): the data contract
+- [backend/app/state.py](backend/app/state.py): the only writer of board state
+- [backend/bridge/run.py](backend/bridge/run.py): wraps Claude Code or Codex as a steerable run
+- [backend/bridge/guard_hook.py](backend/bridge/guard_hook.py): blocks tool calls that match a guardrail
+- [backend/bridge/redact.py](backend/bridge/redact.py): removes secrets before anything leaves the laptop
+- [backend/app/scorers/](backend/app/scorers): deterministic checks and Grok judges
+- [backend/app/optimizer/agent.py](backend/app/optimizer/agent.py): the Grok agent that drafts fixes
+- [backend/app/factory_git.py](backend/app/factory_git.py): opens and merges the fix as a pull request
+- [factory/](factory): agent playbooks and guardrails
+- [frontend/src/app/page.tsx](frontend/src/app/page.tsx): the board
+
+## Decisions
+
+- [docs/adr/0001-stack-and-topology.md](docs/adr/0001-stack-and-topology.md)
+- [docs/adr/0002-steering-delivery.md](docs/adr/0002-steering-delivery.md)
+- [docs/adr/0003-factory-proposals.md](docs/adr/0003-factory-proposals.md)
+- [docs/adr/0004-grok-through-the-cli.md](docs/adr/0004-grok-through-the-cli.md)

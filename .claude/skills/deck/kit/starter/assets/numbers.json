@@ -1,0 +1,7 @@
+{
+  "_note": "Example values for the starter deck. Replace each one with your own and record its source in ../deck.md.",
+  "people_affected": 1200,
+  "minutes_before": 42,
+  "minutes_after": 6,
+  "test_runs": 12
+}

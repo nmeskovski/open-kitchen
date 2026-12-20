@@ -1,0 +1,24 @@
+# Non-product docs, agent scaffolding, and planning history
+docs/research/
+docs/agents/
+.claude/
+.grok/
+HANDOFF-DONE.md
+
+# Runtime data and media assets
+data/
+**/*.png
+**/*.jpg
+**/*.mp4
+**/*.mov
+
+# Lockfiles, build outputs, and caches
+**/uv.lock
+**/pnpm-lock.yaml
+frontend/out/
+frontend/.next/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

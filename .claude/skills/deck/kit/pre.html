@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>DECK TITLE</title>
+<!--
+  HEADER: audience, date, presenter, the slide source this deck follows (../deck.md), and where its numbers come from.
+  Navigation: → / Space / PageDown / click / swipe left = next step · ← / PageUp / Shift+click / swipe right = back ·
+  Home / End · F = full screen. #3 opens slide 3; #3.2 opens slide 3 at step 2.
+  Print → Save as PDF: one slide per page, every step shown. Built by gen.py; never edit the output HTML.
+-->
+<style>
+/* Fixed 1200×675 stage scaled to the window. Type scale (px, fixed): headline 44, lead 26, body 24, labels 22,
+   floor 20; only the source line is 14. Big numbers 64, stat values 36.
+   Colour rule: ONE accent (--miss) with ONE meaning: "missing", something not there yet (a gap in the data, a part
+   not built, an answer we do not have). Everything else is ink, greys and the neutral data slate (--data).
+   Never use --miss for emphasis or decoration.
+   dataviz validator on #ffffff: #6f86a6 vs #d24a12 CVD ΔE 18.1, normal ΔE 22.9, both ≥ 3:1 contrast.
+   The slate fails the chroma floor on purpose: it is the neutral "everything else" colour, not a category. */
+:root{
+  --paper:#ffffff; --card:#ffffff; --panel:#f5f6f8; --rule:#e5e7eb; --line:#c4c8cf;
+  --ink:#15171c; --ink2:#3a3f48; --mute:#5f6570;
+  --data:#6f86a6; --data-ink:#3f5878; --data-soft:#e8edf4; --data-pale:#d6dee9;
+  --miss:#d24a12; --miss-ink:#b23c0b; --miss-soft:#fcece4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.stage{position:absolute;left:50%;top:50%;width:1200px;height:675px;transform-origin:50% 50%;background:var(--paper);overflow:hidden;cursor:default}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:28px 56px 0}
+.slide.active{display:flex}
+.instant *,.instant{transition:none!important}
+
+/* header: eyebrow, conclusion headline */
+.eyebrow{display:flex;gap:14px;align-items:center;height:30px;font:600 20px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding-right:150px;white-space:nowrap}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink);text-wrap:balance;margin:0}
+h2{font-size:44px;line-height:1.1;letter-spacing:-.012em;margin-top:12px}
+.body{flex:1;position:relative;margin-top:24px;min-height:0}
+.counter{position:absolute;top:28px;right:56px;display:flex;gap:10px;align-items:center;height:30px;font:500 20px/1 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums;z-index:2}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--rule);box-shadow:inset 0 0 0 1px var(--line)}
+.dots i.on{background:var(--ink2);box-shadow:none}
+.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rule);z-index:2}
+.progress i{display:block;height:100%;width:0;background:var(--ink2);transition:width .35s ease}
+.src{border-top:1px solid var(--rule);padding:8px 0 14px;margin-top:8px;font:14px/1.3 var(--sans);color:var(--mute);white-space:nowrap}
+
+/* status tags: what works, what is proposed, what is open. Shape carries the meaning; only "open" uses the accent. */
+.tag{display:inline-block;font:600 20px/1 var(--sans);border-radius:99px;padding:5px 12px;white-space:nowrap;letter-spacing:0;text-transform:none}
+.tag.works{color:var(--paper);background:var(--ink2)}
+.tag.prop{color:var(--ink2);border:1.5px dashed var(--ink2)}
+.tag.open{color:var(--miss-ink);background:var(--miss-soft);border:1.5px solid var(--miss)}
+
+/* shared blocks: kicker, lead, text, card, panel, big number, stat row, dated next steps, columns */
+p,li{text-wrap:pretty}
+.k{font:600 20px/1.1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px;display:flex;gap:12px;align-items:center}
+.lead{font:26px/1.38 var(--sans);color:var(--ink2);margin:0}
+.txt{font:24px/1.35 var(--sans);color:var(--ink2);margin:0}
+.lead b,.txt b,.card b{color:var(--ink);font-weight:650}
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:16px 20px}
+.card.open{border-left:6px solid var(--miss)}
+.card h3{margin:0 0 6px;font:650 24px/1.25 var(--sans);color:var(--ink)}
+.card p:not(.k){margin:0;font:22px/1.33 var(--sans);color:var(--ink2)}
+.card .tag{margin-right:8px;vertical-align:1px}
+.panel{background:var(--panel);border-radius:10px;padding:14px 20px;font:24px/1.35 var(--sans);color:var(--ink2);margin:0}
+.panel b{color:var(--ink);font-weight:650}
+.big{font:400 64px/1 var(--serif);color:var(--ink);letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums}
+.big-l{font:22px/1.3 var(--sans);color:var(--ink2);margin:12px 0 0}
+.stat{display:grid;grid-template-columns:96px 1fr;align-items:baseline;gap:8px;margin-top:10px}
+.stat .v{font:400 36px/1.1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.stat .l{font:20px/1.25 var(--sans);color:var(--ink2)}
+.next{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:8px}
+.next li{display:grid;grid-template-columns:44px 1fr;align-items:baseline;counter-increment:n;font:22px/1.33 var(--sans);color:var(--ink2);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.next li::before{content:counter(n);font:400 34px/1 var(--serif);color:var(--mute)}
+.next li b{color:var(--ink);font-weight:650}
+.next .when{display:block;margin-top:4px;font:600 20px/1.2 var(--sans);color:var(--data-ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cols.l3{grid-template-columns:3fr 2fr}
+.cols.r3{grid-template-columns:2fr 3fr}
+.cols.c3{grid-template-columns:repeat(3,1fr);gap:24px}
+.stack{display:grid;gap:14px;align-content:start}
+
+/* svg vocabulary */
+svg{display:block;overflow:visible}
+svg text{font-family:var(--sans);fill:var(--ink);font-size:22px}
+.t20{font-size:20px}.t22{font-size:22px}.t24{font-size:24px}
+.b{font-weight:650}
+.mute{fill:var(--mute)}
+.miss-t{fill:var(--miss-ink)}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.num{font-variant-numeric:tabular-nums}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round}
+.grid{stroke:var(--rule);stroke-width:1.2}
+.axis{stroke:var(--line);stroke-width:1.4}
+.d-data{fill:var(--data)}.d-pale{fill:var(--data-pale)}.d-miss{fill:var(--miss)}
+
+/* steps */
+[data-step]{transition:opacity .45s ease,visibility .45s}
+.off{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){[data-step],.progress i{transition:none}}
+
+/* SLIDE CSS goes below, one block per slide */
+
+/* print: one slide per page, every step shown */
+@media print{
+  @page{size:1200px 675px;margin:0}
+  html,body{overflow:visible;height:auto;background:var(--paper)}
+  .stage{position:static;transform:none!important;width:1200px;height:auto;overflow:visible}
+  .slide{display:flex!important;position:relative;width:1200px;height:675px;break-after:page;page-break-after:always;overflow:hidden}
+  .slide:last-of-type{break-after:auto;page-break-after:auto}
+  .slide::after{content:attr(data-print);position:absolute;top:28px;right:56px;font:500 20px/30px var(--sans);color:var(--mute)}
+  .off{opacity:1!important;visibility:visible!important}
+  .counter,.progress{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-live="polite">
+<div class="counter" id="counter"></div>
+<div class="progress"><i id="bar"></i></div>

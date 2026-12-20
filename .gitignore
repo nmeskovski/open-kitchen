@@ -1,0 +1,53 @@
+# Real personal or third-party data (user records, API exports, notes from people). Never commit.
+private/
+data/real/
+
+# Server state and spend ledger (runtime). Only the reviewed, redacted replay recording is committed.
+data/*
+!data/replay/
+# Backups the recorder makes of earlier recordings: not reviewed, so not committed
+data/replay/demo.*.jsonl
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Agent personal files and scratch
+.claude/settings.local.json
+CLAUDE.local.md
+AGENTS.local.md
+.claude/worktrees/
+logs/
+# Codex skills symlink is per-machine (Grok Build desktop would load skills twice)
+.agents/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Obsidian (repo lives inside a vault)
+.obsidian/
+.trash/
