@@ -40,7 +40,7 @@ jobs:
       - id: present
         run: echo "yes=$([ -f frontend/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - if: steps.present.outputs.yes == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           package_json_file: frontend/package.json
       - if: steps.present.outputs.yes == 'true'
