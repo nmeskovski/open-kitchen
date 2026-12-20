@@ -25,6 +25,11 @@ logs/
 # Codex skills symlink is per-machine (Grok Build desktop would load skills twice)
 .agents/
 
+# Promo video: renders go to GitHub Releases, tool history stays local
+promo/**/out/
+promo/**/.om/
+promo/**/index-*.png
+
 # Python
 __pycache__/
 *.py[cod]
